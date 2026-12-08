@@ -203,7 +203,7 @@ if __name__ == '__main__':
 
 **Шаг 9.** В эту collection перенесите свой module в соответствующую директорию.
 
-Переносим файл my_own_module.py в my_own_namespace/yandex_cloud_elk/plugins/modules/my_own_module.py
+- Переносим файл my_own_module.py в my_own_namespace/yandex_cloud_elk/plugins/modules/my_own_module.py
 Чтобы Ansible мог найти модуль внутри collection через полное имя my_own_namespace.yandex_cloud_elk.my_own_module
 
 **Шаг 10.** Single task playbook преобразуйте в single task role и перенесите в collection. У role должны быть default всех параметров module.
