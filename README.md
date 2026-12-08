@@ -12,7 +12,7 @@
 8. Если все шаги прошли успешно — выйдите из виртуального окружения `deactivate`.
 9. Ваше окружение настроено. Чтобы запустить его, нужно находиться в директории `ansible` и выполнить конструкцию `. venv/bin/activate && . hacking/env-setup`.
 
-![clone](images/clone.pngclone.png)
+![clone](images/clone.png)
 
 ## Основная часть
 
@@ -218,7 +218,21 @@ if __name__ == '__main__':
 
 **Шаг 15.** Установите collection из локального архива: `ansible-galaxy collection install <archivename>.tar.gz`.
 
+```
+ansible-galaxy collection install my_own_namespace-yandex_cloud_elk-1.0.0.tar.gz
+```
+
 **Шаг 16.** Запустите playbook, убедитесь, что он работает.
+
+Полный путь к модулю:
+
+```
+ansible localhost \
+  -m my_own_namespace.yandex_cloud_elk.my_own_module \
+  -a "path=/tmp/test.txt content='Hello world'" \
+  -c local \
+  -e "ansible_python_interpreter=/usr/bin/python3"
+```
 
 **Шаг 17.** В ответ необходимо прислать ссылки на collection и tar.gz архив, а также скриншоты выполнения пунктов 4, 6, 15 и 16.
 
